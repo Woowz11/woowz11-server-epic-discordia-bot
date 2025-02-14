@@ -1,0 +1,22 @@
+{
+  "name": "woowz11-server-epic-discordia-bot",
+  "version": "1.0.0",
+  "description": "chto za hyina",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Woowz11/woowz11-server-epic-discordia-bot.git"
+  },
+  "author": "woowz11",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Woowz11/woowz11-server-epic-discordia-bot/issues"
+  },
+  "homepage": "https://github.com/Woowz11/woowz11-server-epic-discordia-bot#readme",
+  "dependencies": {
+    "discord.js": "^14.18.0"
+  }
+}

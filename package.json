@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/Woowz11/woowz11-server-epic-discordia-bot#readme",
   "dependencies": {
-    "discord.js": "^14.18.0"
+    "discord.js": "^14.18.0",
+    "sqlite3": "^5.1.7"
   }
 }

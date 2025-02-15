@@ -1,2 +1,3 @@
-node index.js
+@echo off
+node organs/heart.js
 pause

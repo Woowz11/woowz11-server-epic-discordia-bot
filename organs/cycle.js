@@ -26,7 +26,7 @@ const Cycle = {
 	},
 	
 	Per10Seconds: async function(){
-		
+		L.UserJokes.UpdateCurse();
 	},
 	
 	PerMinute: async function(){

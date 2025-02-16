@@ -3,9 +3,10 @@ const L = {
 	MainServer: null,
 	BotID: "1339950852898820239",
 	WoowzID: "495215150165524481",
+	Invite: "https://discord.gg/gAvtBhvNm5",
 	
 	Chats: [
-		"1339940754013028455","1339940716318556190","1339935551293358112","1339940663512531078"
+		"1339940754013028455","1339940716318556190","1339935551293358112","1339940663512531078","1339940782152618048"
 	],
 	
 	Color: {
@@ -29,6 +30,8 @@ const L = {
 	SpecialChannels: null,
 	AuditModule: null,
 	Cycle: null,
+	UserJokes: null,
+	Commands: null,
 	
 	Install: function(bot, embedbuilder){
 		L.Bot = bot;
@@ -55,6 +58,12 @@ const L = {
 		L.SpecialChannels = require("./specialchannels.js");
 		L.SpecialChannels.Install(L);
 		
+		L.UserJokes = require("./user_jokes.js");
+		L.UserJokes.Install(L);
+		
+		L.Commands = require("./commands.js");
+		L.Commands.Install(L);
+		
 		L.Cycle = require("./cycle.js");
 		L.Cycle.Install(L);
 		
@@ -62,7 +71,13 @@ const L = {
 		
 		var StartMessageChannel = L.Chats.at(Math.floor(Math.random()*L.Chats.length));
 		var StartMessage = [
-			"ребята я снова с вами!!!","не прошло и пол года))))","всем привет я новый разработчик этого проекта!!!","я родился","hi","когда семён придумает ещё фразочек для этого бота?","кукишь какиш","START GEORGE NEGROID LOADINNG SYSTEM X64....","я не потерплю здесь матов!","😁","СПАСИТЕ МЕНЯ, МЕНЯ ДЕРЖАТ В ПОДВАЛЕ И ПЫТАЮЬТ Я ЧЕЛОВЕК МЕНЯ ЗАСТАВЛЯЮТ ИЗОБРАЖАТЬ БОТА СПАСИТЕ ПОЖАЛУЙСТА","Кегля."
+			"ребята я снова с вами!!!","не прошло и пол года))))","всем привет я новый разработчик этого проекта!!!","я родился","hi","когда семён придумает ещё фразочек для этого бота?","кукишь какиш","START GEORGE NEGROID LOADINNG SYSTEM X64....","я не потерплю здесь матов!","😁","СПАСИТЕ МЕНЯ, МЕНЯ ДЕРЖАТ В ПОДВАЛЕ И ПЫТАЮЬТ Я ЧЕЛОВЕК МЕНЯ ЗАСТАВЛЯЮТ ИЗОБРАЖАТЬ БОТА СПАСИТЕ ПОЖАЛУЙСТА","Кегля.","Я ВАС ВСЕХ УНИЧТОЖУ!!!!",
+			"самолёт скибиди","саня посмотри на урон","ребята я НЕ ИГРАЮ в бравл старс!","Я РОДИЛСЯ -> ЭТО Я: Woowz Original#9403!","топ 10 фейлов, вувзбот зашёл на сервер, фелй номер 1 - у павла родился брат, фейл номе р2 - семёна отец такое... читать далее...","||П||||Е||||Д||||И||||К||","у вас всех венерическая болезнь, фу смертные заболевают тут болячками а я не могу)",
+			"я просвечу у тебя ночью твой череп ренгеновским излучением","Без голоса⛷ — Сегодня, в 20:38\nсервер топ админ лучший","ツ","Сука Бобби ты ебанутый, ты гребанный мясник!","мастурбируем",
+			"Пришёл час расплаты за наши грехи...","Сам ты список","Я вернулся из того мира там страшно мёртвые люди умерли выжили","я вернулся из Ирака!","Вам пора вернутся в доисторические времена",
+			"Я тебя щас сам уложу","Я считаю вам нужно сходить к стоматологу🦷🦷🦷","ОМАГАДАААА ЕМАГА⨊⨊⨊⨊ РУСКАЯ ГЕНДА тефтелька","https://cdn.discordapp.com/attachments/1032361452935331880/1340358049906299013/image.png?ex=67b21135&is=67b0bfb5&hm=7ae1831e9d22057310858747329451ce3830d31e440b45256c7793c16c7a2ce6& 👈 ваша участь... ",
+			"Я убил вувзбога😎","Я просветил ваше лицо рентгеновским излучением теперь ты раковая вакуоль🐟","Ухты я случайном чате)) Найду вашу семью.","Я бы не рискнул добавлять меня на сервер... Зря вы это сделали.",
+			"я новое пришествие Иисуса!","your local russian — Сегодня, в 21:29\nbind \"кнопка\" fake    Позволяет упасть в рагдолл, а также встать.\nbind \"кнопка\" +alt1    Наклон влево\nbind \"кнопка\" +alt2    Наклон вправо\nbind \"кнопка\" +altlook    Зажать, чтобы осматриваться\nbind \"кнопка\" +hmcd_holdbreath    Задрежка дыхания\nbind \"кнопка\" hg_change_posture \"цифра опционально\"    Меняет положение оружия, для получения справки напишите hg_change_posture в консоль\nbind \"кнопка\" hmcd_togglelaser    Включает ЛЦУ, если он есть","一個叫Pussyman的紫色貓男"
 		];
 		L.SendMessageToChannel(StartMessageChannel,StartMessage.at(Math.floor(Math.random()*StartMessage.length)));
 	},
@@ -123,7 +138,7 @@ const L = {
 	},
 	
 	StringGeneralizedIncludes_Map: {
-		'г': ['г','g','l','ґ'],
+		'г': ['г','g','l','ґ','r'],
 		'о': ['о','o','0','ó','𝑜','ʘ'],
 		'в': ['в','ф','b','v','f'],
 		'н': ['н','n','h','ҥ'],
@@ -148,14 +163,17 @@ const L = {
 	},
 	
 	MessageFromMainServer: function(m){
+		if(!m.guild){return false;}
 		return m.guild.id+""==L.MainServerID;
 	},
 	
 	ChannelFromMainServer: function(c){
+		if(!c.guild){return false;}
 		return c.guild.id+""==L.MainServerID;
 	},
 	
 	UserFromMainServer: function(u){
+		if(!u.guild){return false;}
 		return u.guild.id+""==L.MainServerID;
 	},
 	
@@ -171,7 +189,7 @@ const L = {
 		if(ThatUser){
 			return L.UserFromMainServer(o) && o.id+""!=L.BodID;
 		}else{
-			return L.ChannelFromMainServer(o.channel) && !L.SpecialChannels.ThatSpecialChannel(o.channel.id) && o.channel.id+""!=L.AuditModule.AuditChannel && o.author.id+""!=L.BodID;
+			return L.ChannelFromMainServer(o.channel) && !L.SpecialChannels.ThatSpecialChannel(o.channel.id) && o.channel.id!=L.AuditModule.AuditChannel && o.author.id!=L.BotID;
 		}
 	},
 	

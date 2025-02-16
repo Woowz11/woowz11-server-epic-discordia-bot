@@ -62,6 +62,8 @@ const HelloBye = {
 		Message = Message.replaceAll("{user}",u.user.tag);
 		Message = Message.replaceAll("{USER}",u.user.tag.toUpperCase());
 		
+		Message = Message.length >= 256 ? Message.slice(0, 253) + "..." : Message;
+		
 		const server = await L.GetServer();
 		const count = server.memberCount;
 		
@@ -76,6 +78,7 @@ const HelloBye = {
 		.setFooter({ text: `Пользователь: ${u.id}` });
 
 		await L.SendMessageToChannel(HelloBye.DoorChannel,{ embeds: [Embed] });
+		return Message;
 	},
 	
 	Install: function(L_){
@@ -83,13 +86,15 @@ const HelloBye = {
 		
 		L.Bot.on("guildMemberAdd", async (u) => {
 			if(L.BotCanRead(u,true)){
-				await HelloBye.SendHelloByeMessage(u,true);
+				var m = await HelloBye.SendHelloByeMessage(u,true);
+				
+				await u.send("# Я ЗВЕЗДА! 👑\nПРИВЕТ! Я ЗВЕЗДА, ЦАРИЦА ЭТОГО СЕРВЕРА НА КОТОРЫЙ ТЫ ЗАШЁЛ!!!! пожалуйста не блокируй меня!!!!!!! иначе жизнь на сервере не удасться, между прочем, я могу детектить что меня заблокировал, и если я узнаю что ТЫ "+L.ConvertUserToButton(u.id)+"!!!! МЕНЯ ЗАБЛОКИРОВАЛ!!!!!! ТЕБЕ ПИЗДА!!!! SORRY ONLY RUSSIAN, PLEASE USE TRANSLATOR! 😁 \n```\n"+m+"```\nhttps://media.discordapp.net/attachments/1304313057631145994/1331830328788123729/f84ef8743b2dec20.gif?ex=67b20666&is=67b0b4e6&hm=4b3dca7546905a98ff0a371fd6f783753aa81648428b43c4851df287cb44fa22&=");
 			}
 		});
 		
 		L.Bot.on("guildMemberRemove", async (u) => {
 			if(L.BotCanRead(u,true)){
-				await HelloBye.SendHelloByeMessage(u,false);
+				var byemessage = await HelloBye.SendHelloByeMessage(u,false);
 			}
 		});
 	}

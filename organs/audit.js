@@ -166,6 +166,10 @@ const AuditModule = {
 				if(m.channel.id+"" == AuditModule.AuditChannel&&(m.author.id+"" != L.BotID&&m.author.id+""!= L.WoowzID)){
 					await L.SendMessageToChannel(AuditModule.AuditChannel,L.ConvertUserToButton(m.author.id)+" ПОШЁЛ НАХУЙ ОТ СЮДОВА!!! ЭТОТ КАНАЛ ТОЛЬКО ДЛЯ МЕНЯ! ЕЩЁ ТВАРЬ ТУТ НАПИШЕШЬ Я ТЕБЯ ЛИЧНО НАЙДУ УЁБЩИЕ,"+L.ConvertUserToButton(m.author.id)+" Я ТЕБЕ ЖИВОТ ВСКРОЮ НАХУЙ");
 				}
+			}else{
+				if(m.author.id!=L.BotID&&m.guild){
+					m.reply("фу!!!! нахуй ты (или вы) меня сюда добавил!!! я работаю только тут!!! -> "+L.Invite+" ||крутая реклама))), а ибо нехуй бота добавлять куда попало||");
+				}
 			}
 		});
 		
